@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **export-vault-note** — Export a single Obsidian vault note and all its linked images into a portable zip or tar.gz archive. User-invocable only (`/export-vault-note`). Supports both formats, auto-detects vault root via `.obsidian/`, prompts for output location before proceeding, resolves bare wiki-links vault-wide, and warns on missing or external images. ([#41](https://github.com/psenger/ai-agent-skills/issues/41))
+
 ## [2.1.2] - 2026-05-16
 
 ### Fixed

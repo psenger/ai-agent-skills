@@ -45,6 +45,12 @@
       "source": "./skills/agent-os-profile-critique",
       "description": "Provides the audit checklists, severity criteria (blocking/warning/suggestion), and artifact patterns needed to properly review Agent OS profiles and standards.",
       "version": "1.2.2"
+    },
+    {
+      "name": "export-vault-note",
+      "source": "./skills/export-vault-note",
+      "description": "Use only when the user explicitly invokes /export-vault-note.",
+      "version": "1.0.0"
     }
   ]
 }
