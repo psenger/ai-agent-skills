@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-05-23
+
 ### Added
 
 - **export-vault-note** — Export a single Obsidian vault note and all its linked images into a portable zip or tar.gz archive. User-invocable only (`/export-vault-note`). Supports both formats, auto-detects vault root via `.obsidian/`, prompts for output location before proceeding, resolves bare wiki-links vault-wide, and warns on missing or external images. ([#41](https://github.com/psenger/ai-agent-skills/issues/41))
@@ -147,7 +149,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **git-commit-pr-message** — Git commit, PR, and changelog workflow skill
 - Initial project structure and README
 
-[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/psenger/ai-agent-skills/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/psenger/ai-agent-skills/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/psenger/ai-agent-skills/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/psenger/ai-agent-skills/compare/v2.0.1...v2.1.0
