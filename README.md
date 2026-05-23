@@ -35,6 +35,7 @@ Think of it as a playbook: you define the process once, and the agent follows it
 | **[create-a-skill](skills/create-a-skill/)** | `/create-a-skill` | Create new agent skills from scratch, modify and improve existing skills, and measure skill performance — interviews the user, drafts SKILL.md with bundled resources, runs evals, benchmarks, iterates on feedback, optimises description triggering, and packages distributable `.skill` files |
 | **[handoff](skills/handoff/)** | `/handoff` | Saves or loads a structured JSON snapshot of session state so work can resume cleanly in a new session or be delegated to a sub-agent — better than `/compact` because the schema forces every field to be explicit |
 | **[agent-os-profile-critique](skills/agent-os-profile-critique/)** | `/agent-os-profile-critique` | Audits and critiques Agent OS v3 profiles and standards — produces severity-tagged findings (blocking, warning, suggestion) with concrete fix recommendations |
+| **[export-vault-note](skills/export-vault-note/)** | `/export-vault-note` | Exports a single Obsidian vault note and all its linked images into a portable zip or tar.gz archive — resolves wiki-style and inline image links, searches vault-wide for bare filenames, and preserves vault-root-relative paths so the archive unpacks correctly anywhere |
 
 ### vault-scribe
 
@@ -320,6 +321,28 @@ create-a-skill/
 └── NOTICE                            Attribution notice
 ```
 
+### export-vault-note
+
+Your Obsidian note export assistant. Bundles a single Markdown note and every image it references into a portable zip or tar.gz archive — ready to share or archive without manually hunting down attachments.
+
+**What it does:**
+
+1. **Prompts for anything missing** — note path, format (`zip` or `tar`), and output directory; confirms the output location before proceeding
+2. **Auto-detects vault root** — walks up the directory tree from CWD looking for `.obsidian/`; asks if not found
+3. **Resolves all image links** — handles `![[wiki-links]]` (bare and path-qualified) and `![inline](markdown)` links; bare filenames trigger a vault-wide search
+4. **Builds the archive** — paths inside preserve vault-root-relative structure so the archive unpacks correctly anywhere
+5. **Reports results** — full archive path, note path inside the archive, each image included, and warnings for anything skipped
+
+**Invocation note:** This skill is slash-command only — it does not auto-trigger on keywords. Always invoke explicitly with `/export-vault-note`.
+
+**Skills 2.0:** `allowed-tools: Bash` — `argument-hint: <vault-relative-path-to-note> [zip|tar] [output-dir]` — `compatibility: Python 3 (standard library only)`
+
+```
+export-vault-note/
+├── SKILL.md        Workflow (4 steps) + embedded Python export script
+└── README.md       This file
+```
+
 ---
 
 ## Installation
@@ -533,6 +556,16 @@ Captures the complete state of your current session to a structured JSON snapsho
 /handoff auth-refactor.json       # save to explicit path
 /handoff load auth-refactor.json  # resume from file
 ```
+
+### export-vault-note
+
+```
+/export-vault-note projects/blog/my-post.md zip
+/export-vault-note meeting-notes/2026-05-sprint.md tar ~/Desktop
+/export-vault-note ai/research/summary.md zip /tmp
+```
+
+Invoke with a vault-relative note path. Format and output directory are optional — the skill asks for anything not supplied and confirms the output location before creating the archive.
 
 ### agent-os-profile-critique
 
