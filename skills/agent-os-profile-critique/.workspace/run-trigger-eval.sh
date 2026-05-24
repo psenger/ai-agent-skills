@@ -23,12 +23,34 @@ ENGINE_DIR="$REPO_ROOT/skills/create-a-skill"
 EVAL_SET="$WORKSPACE_DIR/evals/trigger-evals.json"
 RESULTS_DIR="$WORKSPACE_DIR/evals/results"
 
+# Verify the engine directory exists before using it as a working directory.
+if [ ! -d "$ENGINE_DIR" ]; then
+    echo "ERROR: Engine directory not found: $ENGINE_DIR"
+    echo "       Ensure the create-a-skill skill is present at that path."
+    exit 1
+fi
+
 # ── Sandbox HOME so the eval cannot see installed user skills ────────────────
+# HOME is overridden intentionally: the eval runner (scripts.run_loop) inherits
+# HOME to locate Claude config. Pointing it at a throwaway temp dir prevents it
+# from reading or modifying the user's real ~/.claude session data.
 SANDBOX="$(mktemp -d)"
 echo "==> Sandbox HOME: $SANDBOX"
 
 cleanup() {
-    python3 -c 'import shutil, sys; shutil.rmtree(sys.argv[1], ignore_errors=True)' "$SANDBOX"
+    # Guard: only remove the path if it is under the system temp directory.
+    # This prevents the trap from deleting an unexpected path if SANDBOX was
+    # somehow set to a non-temp value.
+    local tmpdir
+    tmpdir="$(dirname "$(mktemp -u)")"
+    case "$SANDBOX" in
+        "$tmpdir"/*)
+            python3 -c 'import shutil, sys; shutil.rmtree(sys.argv[1], ignore_errors=True)' "$SANDBOX"
+            ;;
+        *)
+            echo "WARNING: SANDBOX path '$SANDBOX' is not under $tmpdir — skipping cleanup." >&2
+            ;;
+    esac
 }
 trap cleanup EXIT
 
