@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-05-24
+
+### Fixed
+
+- **vault-scribe** — Scan transcript appendix for credentials (API keys, tokens, passwords, connection strings, private key blocks) before appending; replace matches with `[REDACTED]`. ([#43](https://github.com/psenger/ai-agent-skills/issues/43))
+- **agentic-skeleton-dir-structure** — Add prompt-injection trust boundary for scaffolding answers (reject adversarial input, treat values as literal data), validate all scaffold variables against an allowed-value list before constructing shell commands, and pin the Agent OS clone to a specific release tag with a mandatory script-review step before execution. ([#46](https://github.com/psenger/ai-agent-skills/issues/46))
+- **agentic-skeleton-dir-structure** — Require users to review installed Agent OS config files (`CLAUDE.md`, `.claude/commands/agent-os/`, `agent-os/standards/`) before opening Claude Code in the new project to prevent blindly trusting third-party agent instructions. ([#47](https://github.com/psenger/ai-agent-skills/issues/47))
+- **agent-os-profile-critique** — Remove `Bash` from `allowed-tools` (eliminates shell-based credential exposure and destructive-command surface), add explicit `~/.claude` and file-deletion prohibitions to the `Don't` section, cross-reference external content handling in the version-awareness read, and harden `run-trigger-eval.sh` with an `ENGINE_DIR` existence check and a temp-dir guard on sandbox cleanup. ([#45](https://github.com/psenger/ai-agent-skills/issues/45))
+- **git-commit-pr-message** — Treat fetched GitHub issue and PR bodies as untrusted data: add an "External Content Handling" section with boundary markers and a reaction protocol for injected instructions, cross-referenced in the ticket-lookup and PR-context steps. ([#44](https://github.com/psenger/ai-agent-skills/issues/44))
+
 ## [2.2.0] - 2026-05-23
 
 ### Added
@@ -149,7 +159,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **git-commit-pr-message** — Git commit, PR, and changelog workflow skill
 - Initial project structure and README
 
-[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.2.1...HEAD
+[2.2.1]: https://github.com/psenger/ai-agent-skills/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/psenger/ai-agent-skills/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/psenger/ai-agent-skills/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/psenger/ai-agent-skills/compare/v2.1.0...v2.1.1
