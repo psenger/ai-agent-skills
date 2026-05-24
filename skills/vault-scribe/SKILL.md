@@ -158,7 +158,14 @@ Date of material: <YYYY-MM-DD>
 - The source name must be a clickable Markdown link when a URL is available
 - If no URL exists, use plain text for the name
 - Date should be in `YYYY-MM-DD` format when known; leave blank if unknown
-- The raw transcript goes inside a fenced code block with no language tag, preserving the original text exactly as provided
+- Before appending, scan the transcript for sensitive values and replace each match with `[REDACTED]`. Patterns to detect (case-insensitive):
+  - API keys and tokens: strings matching `sk-[A-Za-z0-9]{20,}`, `AKIA[A-Z0-9]{16}`, `AIza[0-9A-Za-z\-_]{35}`, `ghp_[A-Za-z0-9]{36}`, `Bearer [A-Za-z0-9\-._~+/]+=*`
+  - Passwords in URLs: `://[^:]+:[^@]+@` (replace the password segment only)
+  - Connection strings: DSN-style strings containing `password=`, `pwd=`, `passwd=` followed by a value
+  - Private key blocks: anything between `-----BEGIN ... KEY-----` and `-----END ... KEY-----`
+  - Generic high-entropy secrets: any token-like value assigned to a key named `key`, `secret`, `token`, `password`, `passwd`, `pwd`, `credential`, or `api_key` (case-insensitive)
+- If no sensitive patterns are found, content is preserved unchanged
+- The raw transcript goes inside a fenced code block with no language tag
 
 ---
 
@@ -191,6 +198,7 @@ Before finalising the output, verify:
 - [ ] No bare URLs (all links use `[label](url)` format)
 - [ ] `date_created` and `date_updated` are set (use today's date if unknown)
 - [ ] If source material includes a transcript, it is appended in the Transcript Appendix format
+- [ ] Transcript appendix has been scanned for credentials; any sensitive values are replaced with `[REDACTED]`
 
 ---
 
