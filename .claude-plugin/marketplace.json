@@ -57,6 +57,24 @@
       "source": "./skills/contributing-writer",
       "description": "Generate, update/sync, and grade CONTRIBUTING.md files for human developers and AI coding agents. Use only when the user explicitly invokes /contributing-writer.",
       "version": "1.0.0"
+    },
+    {
+      "name": "readme-writer",
+      "source": "./skills/readme-writer",
+      "description": "Generate polished, well-structured README.md files for software projects.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "agentic-skeleton-dir-structure",
+      "source": "./skills/agentic-skeleton-dir-structure",
+      "description": "Scaffolds production-ready directory structures for agentic AI projects using Agent-OS v3 (Builder Methods) — supports single repos, mono-repos, and multi-language repos.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "review-api-design",
+      "source": "./skills/review-api-design",
+      "description": "Reviews REST API designs during the planning phase against security, resilience, design, and operational best practices.",
+      "version": "1.0.0"
     }
   ]
 }
