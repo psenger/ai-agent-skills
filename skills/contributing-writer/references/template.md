@@ -78,6 +78,10 @@ flowchart LR
 
 ## Branching strategy
 
+**Model:** {GitHub Flow / Trunk-Based Development / GitFlow / GitLab Flow
+(environment/deployment branches) / Release branches — state in 1–2 sentences
+which long-lived branches exist and which do not.}
+
 These rules match the repository's GitHub settings
 (default branch: `{default-branch}`).
 

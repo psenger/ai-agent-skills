@@ -120,13 +120,16 @@ no CD pipeline), say so plainly in 1–2 lines instead of inventing one.
      branch → fix → verify → open PR → merge.
    - Include a compact Mermaid flowchart when it clarifies handoffs between
      contributor, AI agent, and CODEOWNERS.
-4. **Branching strategy, cutting branches, and commit conventions** — default
-   branch, **exact steps/commands for how to cut a branch** (base branch, sync
-   command, naming prefix + issue number, plus release/hotfix or worktree
-   workflow if used), PR merge strategy (`squash` / `merge` / `rebase`),
-   delete-on-merge, commit message format, and branch protection rulesets —
-   **matching the actual GitHub configuration**. Call out any drift between
-   existing docs and live GitHub settings.
+4. **Branching strategy, cutting branches, and commit conventions** — explicitly
+   **name the branching model** (e.g., *GitHub Flow*, *Trunk-Based Development*,
+   *GitFlow*, *GitLab Flow / environment (deployment) branches*, or *release
+   branches*), state the default/long-lived branches, **exact steps/commands for
+   how to cut a branch** (base branch, sync command, naming prefix + issue
+   number, plus release/hotfix/deployment or worktree workflow if used), PR
+   merge strategy (`squash` / `merge` / `rebase`), delete-on-merge, commit
+   message format, and branch protection rulesets — **matching the actual GitHub
+   configuration**. Call out any drift between existing docs and live GitHub
+   settings.
 5. **Getting started with development** — prerequisites with exact versions,
    clone/install/setup commands, how to pick up an issue, local verification
    commands, and opening a PR (linking the issue, e.g. `Closes #<n>`).
