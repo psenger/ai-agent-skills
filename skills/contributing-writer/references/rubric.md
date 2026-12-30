@@ -28,13 +28,16 @@ A passing guide lets **any human developer or AI coding agent** read
 - **0**: Generic "fork and open a PR" text only.
 
 ### 2. Branching strategy & cutting branches (0–2)
-- **2**: Names the real default branch, **exact commands for how to cut a
-  branch** (base branch, sync command, naming pattern with issue number, plus
-  release/hotfix/worktree rules if used), commit convention, merge method
-  (`squash` / `merge` / `rebase`), and delete-on-merge — matching live GitHub
-  settings (or explicitly flagged unverified if `gh` was unavailable).
-- **1**: Mentions branch names or merge style, but omits how to cut a branch or
-  does not verify parity with GitHub rulesets/protection.
+- **2**: Explicitly **names the branching model** (GitHub Flow, Trunk-Based
+  Development, GitFlow, environment/deployment branches, or release branches)
+  and its long-lived branches; names the real default branch; gives **exact
+  commands for how to cut a branch** (base branch, sync command, naming pattern
+  with issue number, plus release/hotfix/deployment/worktree rules if used);
+  states commit convention, merge method (`squash` / `merge` / `rebase`), and
+  delete-on-merge — matching live GitHub settings (or explicitly flagged
+  unverified if `gh` was unavailable).
+- **1**: Mentions branch names or merge style, but omits the branching model
+  name, how to cut a branch, or parity with GitHub rulesets/protection.
 - **0**: Missing or contradicts the GitHub repository settings (e.g., documents
   `develop` when default branch is `main`).
 
