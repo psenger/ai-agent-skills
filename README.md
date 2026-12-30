@@ -1,8 +1,8 @@
 <div align="center">
 
-# ai-agent-skills
+<img src="./assets/hero.svg" alt="ai-agent-skills — Give your AI coding agent a playbook, not another blank prompt." width="100%">
 
-**Give your AI coding agent a playbook — not another blank prompt.**
+<br/>
 
 [![License: MIT](https://img.shields.io/github/license/psenger/ai-agent-skills?style=flat-square)](./LICENSE)
 [![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-0f766e?style=flat-square)](https://agentskills.io/specification)
