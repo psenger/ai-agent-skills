@@ -188,22 +188,44 @@ Three edits in order:
    - Add: `[X.Y.Z]: https://github.com/psenger/ai-agent-skills/compare/<last-tag>...vX.Y.Z`
    - Update: `[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/vX.Y.Z...HEAD`
 
-### Step 4 — Commit and Tag
+### Step 4 — Branch, Commit, and Open Release PR
+
+Never commit directly to `main` — `default-branch-protection` requires a pull request.
 
 ```bash
+git checkout -b chore/release-vX.Y.Z
 git add CHANGELOG.md
-git commit -m "chore(release): cut vX.Y.Z release"
-git tag -a vX.Y.Z -m "Release vX.Y.Z"
+git commit -m "chore(release): cut vX.Y.Z"
+git push -u origin chore/release-vX.Y.Z
+gh pr create \
+  --draft \
+  --title "chore(release): cut vX.Y.Z" \
+  --body "Updates \`CHANGELOG.md\` for \`vX.Y.Z\`. Merge to \`main\`, then tag and create the draft GitHub Release."
 ```
 
-### Step 5 — Push
+### Step 5 — Wait for Merge
+
+Print the release PR URL and stop:
+
+```
+Draft release PR created: <URL>
+
+Review it, mark it ready for review, and merge to main.
+Once merged, run `/release` again (or proceed to Step 6 below) to tag vX.Y.Z on main and create the GitHub draft release.
+```
+
+Do **not** tag or push `vX.Y.Z` before the PR is merged.
+
+### Step 6 — Tag Post-Merge and Create Draft Release
+
+After the release PR is merged to `main`:
 
 ```bash
-git push origin main
+git checkout main
+git pull origin main
+git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
-
-### Step 6 — Create Draft Release
 
 Extract the release body from the `## [X.Y.Z]` CHANGELOG section (down to the next `## [`):
 
