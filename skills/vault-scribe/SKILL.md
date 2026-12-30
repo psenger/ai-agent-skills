@@ -8,7 +8,7 @@ description: >
   Also triggers on mentions of Obsidian, front matter, callout blocks, vault organisation,
   or requests for GitHub-compatible Markdown documents.
 user-invocable: true
-allowed-tools: Read, Grep, Edit, Write
+allowed-tools: Read, Grep, Edit, Write, Bash(node *)
 argument-hint: "[note-type: article|how-to|technical|meeting|brainstorming|strategy|deep-research]"
 ---
 
@@ -166,6 +166,13 @@ Date of material: <YYYY-MM-DD>
   - Generic high-entropy secrets: any token-like value assigned to a key named `key`, `secret`, `token`, `password`, `passwd`, `pwd`, `credential`, or `api_key` (case-insensitive)
 - If no sensitive patterns are found, content is preserved unchanged
 - The raw transcript goes inside a fenced code block with no language tag
+- After writing the note and completing the `[REDACTED]` scan above, run the bundled tidy script **without asking** whenever the note contains a `## Transcript` section:
+
+  ```bash
+  node ~/.claude/skills/vault-scribe/scripts/tidy-transcript.mjs <note.md>
+  ```
+
+  Do not read the transcript back or edit it by hand to tidy it — the script handles whitespace, repeated headers, and timestamp markers deterministically and idempotently (a second run prints `already tidy`).
 
 ---
 
@@ -199,6 +206,7 @@ Before finalising the output, verify:
 - [ ] `date_created` and `date_updated` are set (use today's date if unknown)
 - [ ] If source material includes a transcript, it is appended in the Transcript Appendix format
 - [ ] Transcript appendix has been scanned for credentials; any sensitive values are replaced with `[REDACTED]`
+- [ ] If a `## Transcript` section exists, `scripts/tidy-transcript.mjs` has been run on the note
 
 ---
 
@@ -208,6 +216,7 @@ Before finalising the output, verify:
 - `references/CALLOUTS.md` — GFM Alerts (default) and Obsidian callout types, foldable/nested syntax, aliases, and custom CSS callouts.
 - `references/EMBEDS.md` — Standard GFM image syntax (default) and Obsidian-specific embed syntax for notes, images, audio, and PDFs.
 - `references/MARKDOWN-SYNTAX.md` — Detailed GFM + Obsidian syntax reference for links, tags, comments, highlighting, math, diagrams, footnotes, and the compatibility matrix.
+- `scripts/tidy-transcript.mjs` — Node.js script that deterministically and idempotently tidies the `## Transcript` section (whitespace, repeated headers, timestamp headings → `[HH:MM:SS]` markers) without spending tokens.
 - `examples/` — Example output files showing correctly formatted notes for different note types.
 
 ---
