@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-30
+
 ### Security
 
 - **export-vault-note** — Replace the dynamically generated `/tmp/export_vault_note.py` heredoc with a bundled `scripts/export_vault_note.py` script that enforces vault-root containment for note and image paths, skips absolute image paths, and avoids globbing on note content. ([#67](https://github.com/psenger/ai-agent-skills/issues/67))
@@ -187,7 +189,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **git-commit-pr-message** — Git commit, PR, and changelog workflow skill
 - Initial project structure and README
 
-[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/psenger/ai-agent-skills/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/psenger/ai-agent-skills/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/psenger/ai-agent-skills/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/psenger/ai-agent-skills/compare/v2.1.2...v2.2.0
