@@ -221,8 +221,6 @@ run commands live in
   packaging script; `.skillignore` excludes `.workspace/` from packages.
 - **Versioning & releases:** Follows Semantic Versioning (`feat` → minor,
   `fix` → patch) and Keep a Changelog in [CHANGELOG.md](./CHANGELOG.md).
-  Releases are tagged `vX.Y.Z` and published manually as GitHub Releases.
-- **Known gap:** The `/release` skill currently pushes release commits directly
-  to `main`, which conflicts with the `default-branch-protection` ruleset.
-  This is tracked in [#25](https://github.com/psenger/ai-agent-skills/issues/25).
-  Until fixed, release commits must go through a PR to `main`.
+  Release commits go through a `chore/release-vX.Y.Z` PR to `main`; after
+  merge, releases are tagged `vX.Y.Z` on `main` and published manually as
+  GitHub Releases.
