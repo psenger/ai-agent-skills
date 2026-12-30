@@ -36,6 +36,7 @@ Think of it as a playbook: you define the process once, and the agent follows it
 | **[handoff](skills/handoff/)** | `/handoff` | Saves or loads a structured JSON snapshot of session state so work can resume cleanly in a new session or be delegated to a sub-agent — better than `/compact` because the schema forces every field to be explicit |
 | **[agent-os-profile-critique](skills/agent-os-profile-critique/)** | `/agent-os-profile-critique` | Audits and critiques Agent OS v3 profiles and standards — produces severity-tagged findings (blocking, warning, suggestion) with concrete fix recommendations |
 | **[export-vault-note](skills/export-vault-note/)** | `/export-vault-note` | Exports a single Obsidian vault note and all its linked images into a portable zip or tar.gz archive — resolves wiki-style and inline image links, searches vault-wide for bare filenames, and preserves vault-root-relative paths so the archive unpacks correctly anywhere |
+| **[contributing-writer](skills/contributing-writer/)** | `/contributing-writer` | Generates, updates/syncs, and grades `CONTRIBUTING.md` files for both human developers and AI coding agents — covers the full SDLC (including how to cut branches aligned with GitHub settings), `CODEOWNERS` flows, agentic SDLC boundaries, specs and artifacts, progressive disclosure to `docs/*.md`, testing gates/DoD, deployment/distribution, and a 16-point grading rubric. User-invocable only |
 
 ### vault-scribe
 
