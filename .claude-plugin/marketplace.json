@@ -8,7 +8,7 @@
       "name": "vault-scribe",
       "source": "./skills/vault-scribe",
       "description": "Create, edit, and organise Obsidian vault notes with GitHub-compatible Markdown and type-aware frontmatter",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "git-commit-pr-message",
@@ -56,7 +56,7 @@
       "name": "contributing-writer",
       "source": "./skills/contributing-writer",
       "description": "Generate, update/sync, and grade CONTRIBUTING.md files for human developers and AI coding agents. Use only when the user explicitly invokes /contributing-writer.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "readme-writer",
