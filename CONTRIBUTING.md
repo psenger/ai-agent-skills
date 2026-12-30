@@ -193,6 +193,7 @@ run commands live in
 |---|---|---|
 | JSON validity | `python3 -m json.tool .claude-plugin/marketplace.json > /dev/null` | No |
 | Eval JSON validity | `python3 -m json.tool skills/<name>/.workspace/evals/evals.json > /dev/null` | No |
+| Bundled script tests | `node --test skills/vault-scribe/scripts/*.test.mjs` | No |
 | Relative links | Confirm every local Markdown link points to an existing file | No |
 | Functional evals | Run via `/create-a-skill` against `skills/<name>/.workspace/evals/evals.json` | No |
 | Trigger evals | **Auto-triggered skills only:** ≥ 95% (19/20) via `scripts.run_loop` | No |
@@ -201,12 +202,13 @@ run commands live in
 
 - [ ] Issue exists (using `.github/ISSUE_TEMPLATE/*.yml`) and matches scope
 - [ ] Branch cut from `main` following the naming convention
-- [ ] Changes pass all local JSON, link, and eval checks above
+- [ ] Changes are surgical and scoped strictly to the linked issue (no unrelated edits or drive-by refactors)
+- [ ] **All** tests and local quality gates pass (JSON, links, evals, and unit tests for bundled `scripts/`), not only newly added tests
 - [ ] New skill registered in `README.md`, `.claude-plugin/marketplace.json`,
       and `CHANGELOG.md` (`## [Unreleased]`)
 - [ ] Manual-only skills declare `user-invocable: true` (exempt from
       `trigger-evals.json` / 95% trigger target)
-- [ ] Docs and specs updated where behavior or conventions changed
+- [ ] Documentation (`skills/<name>/README.md`, root `README.md`, specs, and `CHANGELOG.md`) is updated and maintained where behavior, scripts, or conventions changed
 - [ ] No secrets, PII, or stray scratch files committed
 - [ ] PR receives 1 approving review per `default-branch-protection` ruleset
 

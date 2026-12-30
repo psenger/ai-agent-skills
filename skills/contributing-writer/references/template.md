@@ -224,9 +224,10 @@ detail to `docs/{topic}.md` and leave a short summary plus a relative link here.
 Before requesting review or merging:
 
 - [ ] Linked issue has clear acceptance criteria and CODEOWNERS alignment (for features)
-- [ ] Tests cover the change (failing test reproduced first for bugs)
+- [ ] Changes are surgical and scoped strictly to the linked issue (no unrelated edits or drive-by refactors)
+- [ ] Tests cover the change (failing test reproduced first for bugs), and **all** test suites pass — not only newly added tests
 - [ ] All local and CI quality gates pass
-- [ ] Docs, specs, and changelog updated where behavior or interfaces changed
+- [ ] Documentation, per-module/per-skill `README.md` files, specs, and changelog are updated and maintained where behavior, scripts, or interfaces changed
 - [ ] No unintended files, secrets, or unignored scratch artifacts included
 - [ ] Required approvals from `CODEOWNERS` obtained
 

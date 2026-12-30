@@ -76,10 +76,12 @@ A passing guide lets **any human developer or AI coding agent** read
 
 ### 7. Testing, quality gates & Definition of Done (0–2)
 - **2**: Names the testing approach actually used (TDD, BDD, unit, integration,
-  E2E, contract), exact local commands for every suite, CI gates/required checks,
-  and a checkable DoD checklist before review/merge.
-- **1**: Lists test commands, but omits testing style, CI gate parity, or DoD
-  checklist.
+  E2E, contract), exact local commands for every suite (including bundled helper
+  scripts), CI gates/required checks, and a checkable DoD checklist that
+  explicitly requires: **all** tests passing, documentation/READMEs updated and
+  maintained, and changes kept surgical and scoped strictly to the linked issue.
+- **1**: Lists test commands, but omits testing style, CI gate parity, or any of
+  the core DoD requirements (all tests passing, docs maintained, surgical scope).
 - **0**: Vague advice like "make sure tests pass".
 
 ### 8. Deployment, artifact storage & distribution (0–2)

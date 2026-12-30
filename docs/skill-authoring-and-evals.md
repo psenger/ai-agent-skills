@@ -14,6 +14,8 @@ skills/<skill-name>/
 │   │   ├── user-invocable: true    Optional — set for manual slash-only skills
 │   │   └── allowed-tools:          Tools this skill may call
 │   └── (Markdown instructions)
+├── README.md                       Required — detailed skill docs linked from root README.md
+├── scripts/                        Optional — bundled helper scripts + unit tests (*.test.mjs / test_*.py)
 ├── references/                     Optional — one level deep only
 │   └── *.md
 ├── .skillignore                    Optional — exclude .workspace/ from packages
@@ -30,6 +32,8 @@ skills/<skill-name>/
 - [ ] `SKILL.md` frontmatter has `name`, `description`, and `allowed-tools`
 - [ ] `name` matches the directory name exactly
 - [ ] `SKILL.md` body under 500 lines (move deep detail to `references/*.md`)
+- [ ] Dedicated `skills/<skill-name>/README.md` exists and stays up to date with `SKILL.md` and bundled scripts
+- [ ] Bundled scripts under `scripts/` have unit tests and **all** tests pass
 - [ ] Reference files one level deep — no chained references
 - [ ] `.skillignore` excludes `.workspace/` when eval artifacts are present
 - [ ] No secrets, credentials, or PII anywhere
