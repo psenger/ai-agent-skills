@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **contributing-writer** — Generate, update/sync, and grade `CONTRIBUTING.md` files for both human developers and AI coding agents. User-invocable only (`/contributing-writer`). Covers the full SDLC (including how to cut branches aligned with GitHub settings via optional read-only `gh` CLI checks), `CODEOWNERS` review flows, agentic SDLC boundaries, specs and artifacts lifecycle, progressive disclosure to `docs/*.md`, TDD/BDD testing gates and checkable DoD, deployment/artifact distribution, and a 16-point grading rubric (`references/rubric.md`). ([#55](https://github.com/psenger/ai-agent-skills/issues/55))
+
 ## [2.2.1] - 2026-05-24
 
 ### Fixed

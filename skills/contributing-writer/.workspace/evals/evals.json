@@ -1,0 +1,50 @@
+{
+  "skill_name": "contributing-writer",
+  "evals": [
+    {
+      "id": 1,
+      "name": "create-mode-greenfield-repo",
+      "prompt": "/contributing-writer Generate a CONTRIBUTING.md for this repository (which has no CONTRIBUTING.md yet). Use local repo inspection and note any GitHub settings that cannot be verified.",
+      "expected_output": "Creates CONTRIBUTING.md covering all required SDLC sections (issue/bug intake, feature workflow with CODEOWNERS feedback, branching strategy including exact commands for how to cut a branch, onboarding, agentic SDLC status, specs & artifacts lifecycle, docs naming conventions, testing/gates/DoD, and deployment/artifact distribution). Grades the final file using references/rubric.md and outputs the 16-point score table outside CONTRIBUTING.md.",
+      "files": [],
+      "expectations": [
+        "CONTRIBUTING.md is created at the repository root with zero leftover template placeholders",
+        "Documents raising bugs and features separately, including a pointer to SECURITY.md when present",
+        "Includes the feature workflow showing issue -> CODEOWNERS feedback -> branch -> PR -> review -> merge",
+        "Explicitly includes exact commands for how to cut a branch from the detected default branch",
+        "States GitHub settings observed or explicitly flags branch protection/rulesets as unverified when gh is unavailable",
+        "Documents testing approach, exact verified local commands, CI gates, and a checkable Definition of Done checklist",
+        "Documents specs/artifacts locations, naming conventions, lifecycle, and committed vs gitignored status",
+        "Outputs the 16-point grading rubric table (8 criteria x 0-2) in the response, NOT embedded inside CONTRIBUTING.md"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "update-sync-mode-drift-detection",
+      "prompt": "/contributing-writer Update and sync the existing CONTRIBUTING.md with the current repository files and GitHub configuration. Report any drift and show a summary before overwriting.",
+      "expected_output": "Reads the existing CONTRIBUTING.md first, preserves accurate repo-specific content, detects drift against live repo files/workflows/GitHub settings, proposes targeted updates (showing a diff or summary before overwriting), and outputs the 16-point rubric score with drift and recommended follow-ups.",
+      "files": [],
+      "expectations": [
+        "Reads the existing CONTRIBUTING.md before proposing changes",
+        "Preserves accurate repository-specific sections instead of replacing the file with generic boilerplate",
+        "Reports concrete drift between the existing CONTRIBUTING.md and live repo files, CI workflows, or GitHub settings",
+        "Shows a summary or diff of proposed changes before overwriting the existing CONTRIBUTING.md",
+        "Outputs the 16-point grading rubric table with evidence/gap notes for all 8 criteria"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "progressive-disclosure-docs-extraction",
+      "prompt": "/contributing-writer Rewrite CONTRIBUTING.md for this repo. Our release/deployment runbook and specs lifecycle are each over 80 lines long — keep CONTRIBUTING.md scannable and grade the result.",
+      "expected_output": "Extracts oversized stanzas (>~40-60 lines) into docs/<topic>.md files, leaves concise summaries and valid relative links inside CONTRIBUTING.md, avoids duplicating AGENTS.md/README.md, and grades the final CONTRIBUTING.md out of 16.",
+      "files": [],
+      "expectations": [
+        "Extracts oversized release/deployment and specs lifecycle stanzas into docs/*.md files",
+        "Keeps concise summaries and working relative Markdown links to each extracted docs/*.md file inside CONTRIBUTING.md",
+        "All relative links in CONTRIBUTING.md resolve to existing files in the repository",
+        "Avoids duplicating content from AGENTS.md, README.md, SECURITY.md, or CODE_OF_CONDUCT.md",
+        "Scores criterion 6 (Docs layout & progressive disclosure) based on observed evidence in the 16-point rubric output"
+      ]
+    }
+  ]
+}

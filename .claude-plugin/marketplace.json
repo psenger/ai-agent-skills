@@ -51,6 +51,12 @@
       "source": "./skills/export-vault-note",
       "description": "Use only when the user explicitly invokes /export-vault-note.",
       "version": "1.0.0"
+    },
+    {
+      "name": "contributing-writer",
+      "source": "./skills/contributing-writer",
+      "description": "Generate, update/sync, and grade CONTRIBUTING.md files for human developers and AI coding agents. Use only when the user explicitly invokes /contributing-writer.",
+      "version": "1.0.0"
     }
   ]
 }
