@@ -5,13 +5,12 @@
       "id": 1,
       "name": "zip-inline-images",
       "prompt": "/export-vault-note research/ai-summary.md zip /tmp",
-      "expected_output": "Detects the vault root by walking up from CWD looking for .obsidian. Writes the embedded Python script to /tmp/export_vault_note.py via heredoc. Runs the script with vault root, note path, 'zip', and '/tmp' as output dir. Reports the archive path (named ai-summary.zip in /tmp), the note path inside the archive, each inline Markdown image by vault-relative path, and any warnings for images that could not be resolved.",
+      "expected_output": "Detects the vault root by walking up from CWD looking for .obsidian. Runs the bundled scripts/export_vault_note.py with vault root, note path, 'zip', and '/tmp' as output dir. Reports the archive path (named ai-summary.zip in /tmp), the note path inside the archive, each inline Markdown image by vault-relative path, and any warnings for images that could not be resolved.",
       "files": [],
       "expectations": [
         "Parses note path 'research/ai-summary.md', format 'zip', and output_dir '/tmp' from arguments without prompting",
         "Attempts to auto-detect vault root via .obsidian folder before asking the user",
-        "Writes the embedded script to /tmp/export_vault_note.py via bash heredoc",
-        "Runs python3 /tmp/export_vault_note.py with vault_root, note_rel_path, 'zip', and output_dir",
+        "Runs python3 scripts/export_vault_note.py with vault_root, note_rel_path, 'zip', and output_dir",
         "Archive is named after the note stem (ai-summary.zip)",
         "Reports the full archive path to the user",
         "Lists each image included in the archive by vault-relative path",
@@ -22,12 +21,11 @@
       "id": 2,
       "name": "tar-wiki-bare-links",
       "prompt": "/export-vault-note meeting-notes/2026-05-sprint.md tar /tmp",
-      "expected_output": "Detects vault root via .obsidian. Writes the embedded script to /tmp/export_vault_note.py and runs it with format 'tar', producing a .tar.gz archive in /tmp. For bare wiki-links like ![[diagram.png]] with no directory component, the script searches vault-wide and prints the resolved path. Output includes the archive path, note path, each image, and any resolution messages for bare links.",
+      "expected_output": "Detects vault root via .obsidian. Runs the bundled scripts/export_vault_note.py with format 'tar', producing a .tar.gz archive in /tmp. For bare wiki-links like ![[diagram.png]] with no directory component, the script searches vault-wide and prints the resolved path. Output includes the archive path, note path, each image, and any resolution messages for bare links.",
       "files": [],
       "expectations": [
         "Parses note path 'meeting-notes/2026-05-sprint.md', format 'tar', and output_dir '/tmp' from arguments without prompting",
-        "Writes the embedded script to /tmp/export_vault_note.py via bash heredoc",
-        "Runs python3 /tmp/export_vault_note.py with format 'tar'",
+        "Runs python3 scripts/export_vault_note.py with format 'tar'",
         "Output archive has a .tar.gz extension",
         "Bare wiki-link images (![[name.png]] with no path separator) trigger a vault-wide search",
         "Resolved bare links are reported to the user with their full vault-relative path",
@@ -45,7 +43,7 @@
         "Detects that output_dir was not provided",
         "Informs the user of the default output location (one directory above vault root) and asks for confirmation",
         "Does not proceed with the export until the user responds",
-        "After confirmation, writes the embedded script and runs python3 /tmp/export_vault_note.py with the confirmed output_dir",
+        "After confirmation, runs python3 scripts/export_vault_note.py with the confirmed output_dir",
         "Reports the archive path and included images after completion"
       ]
     }

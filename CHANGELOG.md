@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **export-vault-note** — Replace the dynamically generated `/tmp/export_vault_note.py` heredoc with a bundled `scripts/export_vault_note.py` script that enforces vault-root containment for note and image paths, skips absolute image paths, and avoids globbing on note content. ([#67](https://github.com/psenger/ai-agent-skills/issues/67))
+- **git-commit-pr-message, agentic-skeleton-dir-structure, review-api-design** — Quote shell variable expansions in `git-commit-pr-message`, align `agent-os-guide.md` with the pinned-tag `git clone` and script-review guidance in `SKILL.md`, and add an untrusted-data trust-boundary note for `$ARGUMENTS` in `review-api-design`. ([#67](https://github.com/psenger/ai-agent-skills/issues/67))
+
+### Added
+
+- **CI** — Add `.github/workflows/security.yml`, `.gitleaks.toml`, and `scripts/check_skills.py` to validate JSON files, Python syntax, relative Markdown links, skill security patterns, Bandit findings, and secrets on PRs, pushes to `main`, and a weekly schedule. ([#67](https://github.com/psenger/ai-agent-skills/issues/67))
+
 ## [2.3.0] - 2026-12-30
 
 ### Added
