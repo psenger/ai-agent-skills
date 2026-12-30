@@ -2,95 +2,115 @@
 
 # ai-agent-skills
 
-**Reusable playbooks that teach AI coding agents to do specialized work consistently.**
+**Give your AI coding agent a playbook — not another blank prompt.**
 
-[![License](https://img.shields.io/github/license/psenger/ai-agent-skills?style=flat-square)](./LICENSE)
-[![Issues](https://img.shields.io/github/issues/psenger/ai-agent-skills?style=flat-square)](https://github.com/psenger/ai-agent-skills/issues)
-[![Stars](https://img.shields.io/github/stars/psenger/ai-agent-skills?style=flat-square)](https://github.com/psenger/ai-agent-skills/stargazers)
+[![License: MIT](https://img.shields.io/github/license/psenger/ai-agent-skills?style=flat-square)](./LICENSE)
+[![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-0f766e?style=flat-square)](https://agentskills.io/specification)
+[![Skills](https://img.shields.io/badge/skills-12-2563eb?style=flat-square)](#skills)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a?style=flat-square)](./CONTRIBUTING.md)
 
-[Skills](#skills) • [Install](#install) • [Use](#use) • [Contribute](#contribute) • [License](#license)
+[Quick Start](#quick-start) • [Skills](#skills) • [Why Skills?](#why-skills) • [Contribute](#contribute)
 
 </div>
 
 ---
 
-Stop re-explaining your best workflows in every chat. **ai-agent-skills** is a curated library of self-contained skills built on the [Agent Skills Open Standard](https://agentskills.io/specification) — ready for Claude Code, Codex, Cursor, Antigravity, and any compatible agent.
+Every time you start a new chat, your AI forgets how you like to review an API, structure a repo, write a commit, or tidy a transcript.
 
-Pick a skill, drop it into your setup, and let your agent follow a proven process every time.
+**ai-agent-skills** fixes that. Twelve drop-in, battle-tested playbooks that plug straight into **Claude Code, Codex, Cursor, Antigravity**, and any tool following the [Agent Skills Open Standard](https://agentskills.io/specification) — loaded only when you need them, so you get consistent results without bloating your context window.
+
+## Quick start
+
+Install the whole library in one command:
+
+```bash
+npx skills add psenger/ai-agent-skills
+```
+
+Then run a skill right inside your agent:
+
+```text
+/arch-lens src/payments        # Find shallow modules & draft RFCs
+/design-critique               # Stress-test a plan before you build it
+/review-api-design             # Vet endpoints against 10 REST checklists
+/vault-scribe meeting          # Turn a raw transcript into a clean, redacted note
+```
+
+<details>
+<summary><strong>Other install options</strong> (single skill, Claude Code marketplace, manual copy)</summary>
+
+```bash
+# Install just one skill
+npx skills add psenger/ai-agent-skills --skill arch-lens
+
+# Browse everything available
+npx skills list psenger/ai-agent-skills
+
+# Claude Code marketplace
+claude plugin marketplace add psenger/ai-agent-skills
+claude plugin install arch-lens@psenger-skills-marketplace
+
+# Manual copy (global or project-local)
+cp -r skills/arch-lens ~/.claude/skills/arch-lens
+cp -r skills/arch-lens .claude/skills/arch-lens
+```
+
+</details>
+
+## Why skills?
+
+| Without skills | With `ai-agent-skills` |
+|---|---|
+| Re-pasting the same instructions every session | Define the process once, invoke it with `/skill-name` |
+| Generic advice ("looks good, consider edge cases") | Structured checklists, rubrics, and cited findings |
+| Bloated system prompts burning tokens on every turn | Progressive disclosure — loaded only when relevant |
+| Manual cleanup of transcripts, PRs, and docs | Deterministic workflows with built-in scripts and guardrails |
 
 ## Skills
 
-Click any skill name to open its dedicated README with full features, examples, prerequisites, and file layout.
+Click any skill for its full guide, examples, prerequisites, and file layout.
 
-| Skill | Invoke | What it does |
-|---|---|---|
-| **[agent-os-profile-critique](skills/agent-os-profile-critique/README.md)** | `/agent-os-profile-critique` | Audits Agent OS v3 profiles and standards with severity-tagged findings and confidence attribution |
-| **[agentic-skeleton-dir-structure](skills/agentic-skeleton-dir-structure/README.md)** | `/agentic-skeleton-dir-structure` | Interactively scaffolds Agent-OS v3 / Spec-Driven Development project layouts |
-| **[arch-lens](skills/arch-lens/README.md)** | `/arch-lens` | Deep-module architectural review that spawns parallel interface designers and writes an RFC action file |
-| **[contributing-writer](skills/contributing-writer/README.md)** | `/contributing-writer` | Generates, updates, and grades `CONTRIBUTING.md` files for humans and AI agents *(manual-only)* |
-| **[create-a-skill](skills/create-a-skill/README.md)** | `/create-a-skill` | Builds, evaluates, optimizes, and packages new agent skills end to end |
-| **[design-critique](skills/design-critique/README.md)** | `/design-critique` | Relentless design interview using pre-mortem, red teaming, and ATAM techniques |
-| **[export-vault-note](skills/export-vault-note/README.md)** | `/export-vault-note` | Bundles an Obsidian note and its linked images into a portable zip or tar.gz archive *(manual-only)* |
-| **[git-commit-pr-message](skills/git-commit-pr-message/README.md)** | `/git-commit-pr-message` | Generates Conventional Commits, PRs, and changelogs with secret scanning *(manual-only)* |
-| **[handoff](skills/handoff/README.md)** | `/handoff` | Saves or resumes a structured JSON snapshot of session state without lossy compaction |
-| **[readme-writer](skills/readme-writer/README.md)** | `/readme-writer` | Generates polished, repo-grounded `README.md` files that convert readers quickly |
-| **[review-api-design](skills/review-api-design/README.md)** | `/review-api-design` | Reviews REST API designs pre-implementation against 10 security, resilience, and design checklists |
-| **[vault-scribe](skills/vault-scribe/README.md)** | `/vault-scribe` | Turns notes and transcripts into GFM-compatible Obsidian Markdown with secret redaction and auto-tidying |
+### Architecture & design
 
-## Install
+| Skill | What it gives you |
+|---|---|
+| **[arch-lens](skills/arch-lens/README.md)** | Deep-module codebase review with parallel interface designers and ready-to-file RFCs |
+| **[design-critique](skills/design-critique/README.md)** | A relentless sparring partner using pre-mortem, red teaming, and ATAM questioning |
+| **[review-api-design](skills/review-api-design/README.md)** | Pre-implementation REST API review with severity-rated findings across 10 domains |
+| **[agentic-skeleton-dir-structure](skills/agentic-skeleton-dir-structure/README.md)** | Interactive scaffolder for Agent-OS v3 and Spec-Driven Development repos |
 
-### Via `npx` (Claude Code, Codex, Cursor)
+### Shipping & docs
 
-```bash
-# Install all skills
-npx skills add psenger/ai-agent-skills
+| Skill | What it gives you |
+|---|---|
+| **[git-commit-pr-message](skills/git-commit-pr-message/README.md)** | Conventional Commits, PRs, and changelogs with secret scanning *(manual-only)* |
+| **[readme-writer](skills/readme-writer/README.md)** | Repo-grounded `README.md` files built to hook readers and drive adoption |
+| **[contributing-writer](skills/contributing-writer/README.md)** | Human + AI-agent `CONTRIBUTING.md` guides aligned to live GitHub rules *(manual-only)* |
 
-# Install one skill
-npx skills add psenger/ai-agent-skills --skill vault-scribe
+### Notes, transcripts & session flow
 
-# List available skills
-npx skills list psenger/ai-agent-skills
-```
+| Skill | What it gives you |
+|---|---|
+| **[vault-scribe](skills/vault-scribe/README.md)** | Polished Obsidian/GFM notes with secret redaction and zero-token transcript tidying |
+| **[export-vault-note](skills/export-vault-note/README.md)** | Portable zip/tar.gz bundles of an Obsidian note and every linked image *(manual-only)* |
+| **[handoff](skills/handoff/README.md)** | Lossless JSON session snapshots so new chats pick up right where you left off |
 
-### Via Claude Code marketplace
+### Build & audit your own setup
 
-```bash
-claude plugin marketplace add psenger/ai-agent-skills
-claude plugin install vault-scribe@psenger-skills-marketplace
-```
-
-### Manual copy
-
-```bash
-# Global (all projects)
-cp -r skills/vault-scribe ~/.claude/skills/vault-scribe
-
-# Project-local (overrides global)
-cp -r skills/vault-scribe .claude/skills/vault-scribe
-```
-
-## Use
-
-Most skills auto-trigger when your request matches their domain — or invoke any skill explicitly with `/<skill-name>`.
-
-```text
-/arch-lens src/payments
-/design-critique
-/vault-scribe meeting
-/handoff auth-refactor.json
-```
-
-Skills marked *(manual-only)* only run when you invoke them directly by slash command. See each skill's README above for its full options and examples.
+| Skill | What it gives you |
+|---|---|
+| **[create-a-skill](skills/create-a-skill/README.md)** | End-to-end skill authoring, evals, trigger optimization, and `.skill` packaging |
+| **[agent-os-profile-critique](skills/agent-os-profile-critique/README.md)** | Audits Agent OS v3 profiles and standards with severity tags and confidence attribution |
 
 ## Contribute
 
-Have a workflow your team repeats every week? Turn it into a skill and share it — PRs are welcome.
+Built a workflow your agent actually follows? Share it — your playbook could save someone hours.
 
 1. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for branching, PR, and Definition of Done rules.
-2. Check [docs/skill-authoring-and-evals.md](./docs/skill-authoring-and-evals.md) for skill layout, frontmatter, and eval requirements.
-3. Give your skill its own `skills/<name>/README.md`, register it in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), add one row to the table above, and note it in [CHANGELOG.md](./CHANGELOG.md).
+2. Follow [docs/skill-authoring-and-evals.md](./docs/skill-authoring-and-evals.md) for layout, frontmatter, and evals.
+3. Add a dedicated `skills/<name>/README.md`, register it in [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json), add one row above, and log it in [CHANGELOG.md](./CHANGELOG.md).
 
-Found a bug or have an idea? Open an issue using the templates in [`.github/ISSUE_TEMPLATE/`](./.github/ISSUE_TEMPLATE/).
+Not sure where to start? Pick up an open [issue](https://github.com/psenger/ai-agent-skills/issues) or [request a skill](https://github.com/psenger/ai-agent-skills/issues/new?template=feature_request.yml).
 
 ## License
 
@@ -102,8 +122,8 @@ MIT — see [LICENSE](./LICENSE). Copyright (c) 2026 Philip A Senger.
 
 <div align="center">
 
-**Define the playbook once. Let your agent run it every time.**
+**One command. Twelve proven playbooks. Better output on every run.**
 
-[Report a Bug](https://github.com/psenger/ai-agent-skills/issues/new?template=bug_report.yml) • [Request a Skill](https://github.com/psenger/ai-agent-skills/issues/new?template=feature_request.yml) • [Contributing](./CONTRIBUTING.md)
+[Install Now](#quick-start) • [Report a Bug](https://github.com/psenger/ai-agent-skills/issues/new?template=bug_report.yml) • [Request a Skill](https://github.com/psenger/ai-agent-skills/issues/new?template=feature_request.yml) • [Contributing](./CONTRIBUTING.md)
 
 </div>
