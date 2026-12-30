@@ -7,10 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-30
+
 ### Added
 
 - **contributing-writer** — Generate, update/sync, and grade `CONTRIBUTING.md` files for both human developers and AI coding agents. User-invocable only (`/contributing-writer`). Covers the full SDLC (including how to cut branches aligned with GitHub settings via optional read-only `gh` CLI checks), `CODEOWNERS` review flows, agentic SDLC boundaries, specs and artifacts lifecycle, progressive disclosure to `docs/*.md`, TDD/BDD testing gates and checkable DoD, deployment/artifact distribution, and a 16-point grading rubric (`references/rubric.md`). ([#55](https://github.com/psenger/ai-agent-skills/issues/55))
-- **vault-scribe** — Bundle `scripts/tidy-transcript.mjs` to deterministically and idempotently tidy `## Transcript` sections (whitespace, repeated `## <title> - Transcript` headers, `### HH:MM:SS` → `[HH:MM:SS]` markers, `### Transcription ended after ...` → `[Transcription ended after ...]`, and blank-line collapsing outside the fence) and run it automatically after the `[REDACTED]` secret scan. ([#53](https://github.com/psenger/ai-agent-skills/issues/53))
+- **vault-scribe** — Bundle `scripts/tidy-transcript.mjs` with unit tests (`scripts/tidy-transcript.test.mjs`) to deterministically and idempotently tidy `## Transcript` sections (whitespace, repeated `## <title> - Transcript` headers, `### HH:MM:SS` → `[HH:MM:SS]` markers, `### Transcription ended after ...` → `[Transcription ended after ...]`, and blank-line collapsing outside the fence) and run it automatically after the `[REDACTED]` secret scan. ([#53](https://github.com/psenger/ai-agent-skills/issues/53))
+- **docs** — Add dedicated `README.md` files for all remaining 9 skills so all 12 skills under `skills/` are self-documented. ([#54](https://github.com/psenger/ai-agent-skills/issues/54))
+- **assets** — Add custom hero banner (`assets/hero.svg`) and `1280×640` GitHub social preview image (`assets/social-preview.svg`, `assets/social-preview.png`). ([#54](https://github.com/psenger/ai-agent-skills/issues/54), [#61](https://github.com/psenger/ai-agent-skills/issues/61))
+
+### Changed
+
+- **contributing-writer** — Require explicitly naming the branching model, and tighten the Definition of Done (DoD) template and rubric Criterion 7 for **all** tests passing, maintained docs/READMEs, and surgical issue-scoped changes. ([#57](https://github.com/psenger/ai-agent-skills/issues/57), [#63](https://github.com/psenger/ai-agent-skills/issues/63))
+- **README & marketplace** — Refactor root `README.md` to be lightweight and link out to per-skill `README.md` files, and reconcile `.claude-plugin/marketplace.json` to register all 12 skills (`readme-writer`, `agentic-skeleton-dir-structure`, `review-api-design`). Bump `vault-scribe` and `contributing-writer` to `1.1.0` and `plugin.json` to `2.3.0`. ([#54](https://github.com/psenger/ai-agent-skills/issues/54))
+- **CONTRIBUTING & authoring docs** — Sync `CONTRIBUTING.md` with live GitHub Flow ruleset/templates, add the bundled-scripts unit-test gate, tighten DoD, and add `README.md` + `scripts/` to `docs/skill-authoring-and-evals.md`. ([#57](https://github.com/psenger/ai-agent-skills/issues/57), [#63](https://github.com/psenger/ai-agent-skills/issues/63))
+
+### Fixed
+
+- **release** — Update `/release` skill (`CUT RELEASE` phase) to open a `chore/release-vX.Y.Z` PR instead of pushing release commits directly to `main`, and tag post-merge; remove the known-gap note from `CONTRIBUTING.md`. ([#25](https://github.com/psenger/ai-agent-skills/issues/25))
 
 ## [2.2.1] - 2026-05-24
 
@@ -164,7 +178,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **git-commit-pr-message** — Git commit, PR, and changelog workflow skill
 - Initial project structure and README
 
-[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.2.1...HEAD
+[Unreleased]: https://github.com/psenger/ai-agent-skills/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/psenger/ai-agent-skills/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/psenger/ai-agent-skills/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/psenger/ai-agent-skills/compare/v2.1.2...v2.2.0
 [2.1.2]: https://github.com/psenger/ai-agent-skills/compare/v2.1.1...v2.1.2
