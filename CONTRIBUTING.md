@@ -58,6 +58,11 @@ flowchart LR
 
 ## Branching strategy and cutting branches
 
+This repository uses **GitHub Flow**: a single long-lived branch (`main`) with
+short-lived topic branches (`feature/`, `fix/`, `docs/`, `chore/`) cut from
+`main`, merged back via pull request, and automatically deleted on merge. There
+is no `develop` branch or GitFlow release branch.
+
 These settings match the live GitHub ruleset **`default-branch-protection`**
 (ID `13899029`) and repository settings on `psenger/ai-agent-skills`:
 
