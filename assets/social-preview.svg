@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="ai-agent-skills — Give your AI coding agent a playbook">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+
+    <radialGradient id="glowTeal" cx="16%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowBlue" cx="84%" cy="78%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowPurple" cx="55%" cy="10%" r="42%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="accentText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+
+    <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-opacity="0.09"/>
+    </pattern>
+  </defs>
+
+  <!-- Full-bleed background (no rounded corners so social cards crop cleanly) -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glowTeal)"/>
+  <rect width="1280" height="640" fill="url(#glowBlue)"/>
+  <rect width="1280" height="640" fill="url(#glowPurple)"/>
+  <rect width="1280" height="6" fill="url(#topBar)"/>
+
+  <!-- Centered main content inside generous safe area -->
+  <g transform="translate(88, 92)">
+    <!-- Standard pill -->
+    <rect x="0" y="0" width="276" height="34" rx="17" fill="#0f2933" stroke="#2dd4bf" stroke-opacity="0.50" stroke-width="1.2"/>
+    <circle cx="19" cy="17" r="4.5" fill="#2dd4bf"/>
+    <text x="33" y="22" font-family="Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#99f6e4" letter-spacing="0.6">AGENT SKILLS OPEN STANDARD</text>
+
+    <!-- Title -->
+    <text x="0" y="138" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="800" fill="#f8fafc" letter-spacing="-2.4">ai-agent-skills</text>
+
+    <!-- Tagline -->
+    <text x="0" y="202" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="600" fill="url(#accentText)">Give your AI coding agent a playbook —</text>
+    <text x="0" y="244" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="32" font-weight="500" fill="#cbd5e1">not another blank prompt.</text>
+
+    <!-- Install bar -->
+    <g transform="translate(0, 294)">
+      <rect x="0" y="0" width="600" height="64" rx="12" fill="#090f1c" stroke="#334155" stroke-width="1.5"/>
+      <text x="26" y="40" font-family="Menlo, Monaco, Consolas, monospace" font-size="22" font-weight="600" fill="#2dd4bf">$</text>
+      <text x="54" y="40" font-family="Menlo, Monaco, Consolas, monospace" font-size="22" fill="#f8fafc">npx skills add</text>
+      <text x="264" y="40" font-family="Menlo, Monaco, Consolas, monospace" font-size="22" fill="#60a5fa">psenger/ai-agent-skills</text>
+    </g>
+
+    <!-- Compatibility chips -->
+    <g transform="translate(0, 398)" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#e2e8f0">
+      <rect x="0" y="0" width="140" height="40" rx="10" fill="#1e293b" fill-opacity="0.9" stroke="#334155"/>
+      <text x="70" y="26" text-anchor="middle">Claude Code</text>
+
+      <rect x="154" y="0" width="96" height="40" rx="10" fill="#1e293b" fill-opacity="0.9" stroke="#334155"/>
+      <text x="202" y="26" text-anchor="middle">Codex</text>
+
+      <rect x="264" y="0" width="98" height="40" rx="10" fill="#1e293b" fill-opacity="0.9" stroke="#334155"/>
+      <text x="313" y="26" text-anchor="middle">Cursor</text>
+
+      <rect x="376" y="0" width="132" height="40" rx="10" fill="#1e293b" fill-opacity="0.9" stroke="#334155"/>
+      <text x="442" y="26" text-anchor="middle">Antigravity</text>
+
+      <rect x="522" y="0" width="140" height="40" rx="10" fill="#132a3e" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="592" y="26" text-anchor="middle" fill="#7dd3fc">12 Playbooks</text>
+    </g>
+  </g>
+
+  <!-- Right-side compact skill card stack -->
+  <g transform="translate(808, 128)">
+    <!-- Shadow -->
+    <rect x="8" y="14" width="384" height="390" rx="18" fill="#020617" fill-opacity="0.55"/>
+    <!-- Card -->
+    <rect x="0" y="0" width="384" height="390" rx="18" fill="#090f1c" stroke="#334155" stroke-width="1.4"/>
+    <path d="M 0 18 Q 0 0 18 0 L 366 0 Q 384 0 384 18 L 384 44 L 0 44 Z" fill="#111a2e"/>
+    <line x1="0" y1="44" x2="384" y2="44" stroke="#1e293b"/>
+    <circle cx="22" cy="22" r="6" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="42" cy="22" r="6" fill="#f59e0b" fill-opacity="0.85"/>
+    <circle cx="62" cy="22" r="6" fill="#22c55e" fill-opacity="0.85"/>
+    <text x="192" y="27" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="13" fill="#64748b">playbooks</text>
+
+    <g transform="translate(26, 86)" font-family="Menlo, Monaco, Consolas, monospace" font-size="16">
+      <text x="0" y="0" fill="#a78bfa">/arch-lens</text>
+      <text x="0" y="24" fill="#64748b" font-size="13.5">Deep-module review + RFCs</text>
+      <line x1="0" y1="42" x2="332" y2="42" stroke="#1e293b"/>
+
+      <text x="0" y="74" fill="#60a5fa">/design-critique</text>
+      <text x="0" y="98" fill="#64748b" font-size="13.5">Pre-mortem &amp; ATAM stress test</text>
+      <line x1="0" y1="116" x2="332" y2="116" stroke="#1e293b"/>
+
+      <text x="0" y="148" fill="#2dd4bf">/review-api-design</text>
+      <text x="0" y="172" fill="#64748b" font-size="13.5">10 REST &amp; security checklists</text>
+      <line x1="0" y1="190" x2="332" y2="190" stroke="#1e293b"/>
+
+      <text x="0" y="222" fill="#f472b6">/vault-scribe</text>
+      <text x="0" y="246" fill="#64748b" font-size="13.5">Redact + zero-token tidy</text>
+    </g>
+
+    <text x="192" y="366" text-anchor="middle" font-family="Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#475569">github.com/psenger/ai-agent-skills</text>
+  </g>
+</svg>
