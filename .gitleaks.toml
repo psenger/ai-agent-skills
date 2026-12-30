@@ -1,0 +1,20 @@
+title = "Gitleaks configuration for ai-agent-skills"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Regex pattern examples documented in git-commit-pr-message"
+paths = [
+  '''^skills/git-commit-pr-message/SKILL\.md$''',
+  '''^skills/git-commit-pr-message/references/examples\.md$''',
+]
+regexes = [
+  '''sk-\[a-zA-Z0-9\]''',
+  '''pk-\[a-zA-Z0-9\]''',
+  '''AKIA\[A-Z0-9\]''',
+  '''ghp_''',
+  '''github_pat_''',
+  '''xoxb-''',
+  '''xoxp-''',
+]

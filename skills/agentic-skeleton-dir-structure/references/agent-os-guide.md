@@ -74,9 +74,13 @@ Agent-OS has a **two-part installation**: a global base and per-project installs
 
 ### Base Installation (one-time)
 
+**Security:** Pin to a specific release tag and review `scripts/project-install.sh`
+before running it. Never run scripts from an unpinned or unreviewed source.
+
 ```bash
 cd ~
-git clone https://github.com/buildermethods/agent-os.git && rm -rf ~/agent-os/.git
+# Replace v3.0.0 with the latest tag from github.com/buildermethods/agent-os/releases
+git clone --branch v3.0.0 --depth 1 https://github.com/buildermethods/agent-os.git
 ```
 
 This creates:
