@@ -94,7 +94,7 @@ Click any skill for its full guide, examples, prerequisites, and file layout.
 | **[vault-scribe](skills/vault-scribe/README.md)** | Polished Obsidian/GFM notes with secret redaction and zero-token transcript tidying |
 | **[export-vault-note](skills/export-vault-note/README.md)** | Portable zip/tar.gz bundles of an Obsidian note and every linked image *(manual-only)* |
 | **[handoff](skills/handoff/README.md)** | Lossless JSON session snapshots so new chats pick up right where you left off |
-| **[respond-with-html](skills/respond-with-html/README.md)** | Clean, paste-ready HTML preview in `cmux` browser with copy button, format toggles, and multi-response tabs |
+| **[respond-with-html](skills/respond-with-html/README.md)** | Clean, paste-ready HTML preview in `cmux` browser with copy button, format toggles, and multi-response tabs *(manual-only)* |
 
 ### Build & audit your own setup
 

@@ -10,7 +10,7 @@ Renders an agent response as clean, safe, paste-ready HTML inside a new `cmux` b
 update response 1 with "let's grab lunch Monday too"
 ```
 
-Also triggers naturally when you ask to view, preview, or copy a response as HTML in `cmux` or a browser.
+Manual-only skill (`user-invocable: true`). Invoke explicitly with `/respond-with-html`, then iterate with `update response <N> with ...`.
 
 ## Features
 

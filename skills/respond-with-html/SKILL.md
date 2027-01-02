@@ -4,8 +4,8 @@ description: >
   Render a response as clean, safe, paste-ready HTML inside a new cmux browser surface
   (or the default OS browser if cmux is unavailable), with a one-click Copy button that
   copies formatted HTML to the clipboard for pasting into email clients, docs, wikis,
-  and other rich-text services. Use when the user invokes /respond-with-html or asks to
-  view, preview, or copy a response as HTML in cmux or a browser.
+  and other rich-text services. Use only when the user explicitly invokes /respond-with-html.
+user-invocable: true
 compatibility: >
   Optional: cmux CLI with an active cmux session for opening in a cmux browser surface.
   Falls back automatically to the OS default browser (open on macOS, xdg-open on Linux).
