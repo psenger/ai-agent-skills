@@ -1,0 +1,42 @@
+{
+  "skill_name": "respond-with-html",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/respond-with-html email Tony about our hotel (https://www.google.com/maps/search/?api=1&query=15300+W+Rock+Ridge+Rd+New+Berlin+WI) and include our flight schedule as a table",
+      "expected_output": "A standalone HTML file written to /tmp/respond-with-html-<slug>.html using assets/template.html, containing safe semantic HTML inside #content with a clickable HTTPS link and a flight table, summary and bold Created timestamp outside #content, opened via scripts/open-html.sh.",
+      "files": [],
+      "expectations": [
+        "Writes the HTML file to a stable /tmp/respond-with-html-<slug>.html path without a per-run timestamp suffix",
+        "Uses only safe semantic HTML inside #content with no script, style, iframe, form, or event handler attributes",
+        "Renders the hotel URL as an <a href=\"https://...\"> link inside #content",
+        "Replaces {{TITLE}}, {{SUMMARY}}, {{CREATED}}, and {{CONTENT}} placeholders with no leftover template tokens",
+        "Invokes scripts/open-html.sh to open or reload the HTML file in cmux browser (or default browser)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/respond-with-html draft two messages: one for Tony with our schedule and one for Beth declining the airport pickup",
+      "expected_output": "A single HTML page containing two <section data-label> tabs labeled 'Tony' and 'Beth' (without 'Reply to' or 'Note to' prefixes), bold lead-ins on bulleted items, and the edit hint bar instructing 'update response 1 with ...'.",
+      "files": [],
+      "expectations": [
+        "Wraps the two messages in <section data-label=\"Tony\"> and <section data-label=\"Beth\"> inside #content",
+        "Omits prefixes such as 'Reply to' or 'Note to' from data-label values",
+        "Starts unordered <ul><li> bullet items with a <strong> label followed by a colon",
+        "Does not use the word 'replies' in {{SUMMARY}} unless requested by the user"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "update response 1 with \"let's grab lunch Monday too\"",
+      "expected_output": "Reads the existing /tmp/respond-with-html-<slug>.html file, updates only the first <section> (Tony), leaves the second <section> (Beth) unchanged, updates the Created timestamp, and reloads the existing cmux browser tab via scripts/open-html.sh.",
+      "files": [],
+      "expectations": [
+        "Reuses the existing /tmp/respond-with-html-<slug>.html path instead of creating a new file",
+        "Modifies only the first <section> and preserves the second <section> unchanged",
+        "Updates the Created timestamp in the toolbar metadata",
+        "Calls scripts/open-html.sh on the same file path to reload in place"
+      ]
+    }
+  ]
+}
