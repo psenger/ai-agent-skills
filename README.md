@@ -6,7 +6,7 @@
 
 [![License: MIT](https://img.shields.io/github/license/psenger/ai-agent-skills?style=flat-square)](./LICENSE)
 [![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-0f766e?style=flat-square)](https://agentskills.io/specification)
-[![Skills](https://img.shields.io/badge/skills-12-2563eb?style=flat-square)](#skills)
+[![Skills](https://img.shields.io/badge/skills-13-2563eb?style=flat-square)](#skills)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-16a34a?style=flat-square)](./CONTRIBUTING.md)
 
 [Quick Start](#quick-start) • [Skills](#skills) • [Why Skills?](#why-skills) • [Contribute](#contribute)
@@ -17,7 +17,7 @@
 
 Every time you start a new chat, your AI forgets how you like to review an API, structure a repo, write a commit, or tidy a transcript.
 
-**ai-agent-skills** fixes that. Twelve drop-in, battle-tested playbooks that plug straight into **Claude Code, Codex, Cursor, Antigravity**, and any tool following the [Agent Skills Open Standard](https://agentskills.io/specification) — loaded only when you need them, so you get consistent results without bloating your context window.
+**ai-agent-skills** fixes that. Thirteen drop-in, battle-tested playbooks that plug straight into **Claude Code, Codex, Cursor, Antigravity**, and any tool following the [Agent Skills Open Standard](https://agentskills.io/specification) — loaded only when you need them, so you get consistent results without bloating your context window.
 
 ## Quick start
 
@@ -94,6 +94,7 @@ Click any skill for its full guide, examples, prerequisites, and file layout.
 | **[vault-scribe](skills/vault-scribe/README.md)** | Polished Obsidian/GFM notes with secret redaction and zero-token transcript tidying |
 | **[export-vault-note](skills/export-vault-note/README.md)** | Portable zip/tar.gz bundles of an Obsidian note and every linked image *(manual-only)* |
 | **[handoff](skills/handoff/README.md)** | Lossless JSON session snapshots so new chats pick up right where you left off |
+| **[respond-with-html](skills/respond-with-html/README.md)** | Clean, paste-ready HTML preview in `cmux` browser with copy button, format toggles, and multi-response tabs |
 
 ### Build & audit your own setup
 
@@ -122,7 +123,7 @@ MIT — see [LICENSE](./LICENSE). Copyright (c) 2026 Philip A Senger.
 
 <div align="center">
 
-**One command. Twelve proven playbooks. Better output on every run.**
+**One command. Thirteen proven playbooks. Better output on every run.**
 
 [Install Now](#quick-start) • [Report a Bug](https://github.com/psenger/ai-agent-skills/issues/new?template=bug_report.yml) • [Request a Skill](https://github.com/psenger/ai-agent-skills/issues/new?template=feature_request.yml) • [Contributing](./CONTRIBUTING.md)
 

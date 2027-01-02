@@ -75,6 +75,12 @@
       "source": "./skills/review-api-design",
       "description": "Reviews REST API designs during the planning phase against security, resilience, design, and operational best practices.",
       "version": "1.0.0"
+    },
+    {
+      "name": "respond-with-html",
+      "source": "./skills/respond-with-html",
+      "description": "Render a response as clean, safe, paste-ready HTML inside a new cmux browser surface (or the default OS browser if cmux is unavailable), with one-click copy, live format toggles, and multi-response tabs.",
+      "version": "1.0.0"
     }
   ]
 }

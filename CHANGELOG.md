@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **respond-with-html** — Render agent responses as clean, safe, paste-ready HTML in a `cmux` browser surface (with OS default browser fallback), featuring **Copy HTML** / **Copy Raw Source** with a fixed-width green confirmation badge, light mode default with **White text (dark)** toggle, live toggles (**Tables**, **Hyperlinks**, **Double `<br>`**, **Headings**), multi-response numbered tabs (`1. Tony`, `2. Beth`), neutral summary and bold `Created` timestamp outside `#content`, in-place tab reload via `scripts/open-html.sh`, and reload chime. ([#71](https://github.com/psenger/ai-agent-skills/issues/71))
+
 ## [2.3.1] - 2026-12-30
 
 ### Security
